@@ -70,14 +70,40 @@ function procesarRecorte(x1, y1, x2, y2, xmin, ymin, xmax, ymax) {
     }
 }
 
-function trazarLinea(x1, y1, x2, y2, color, grosor = 1) {
-    ctx.beginPath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = grosor;
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.closePath();
+/**
+ * FUNCIÓN tomada de otro taller y adaptada a este ejercicio.
+ *
+ */
+function trazarLinea(x1, y1, x2, y2, color) {
+    x1 = Math.round(x1);
+    y1 = Math.round(y1);
+    x2 = Math.round(x2);
+    y2 = Math.round(y2);
+
+    let dx = Math.abs(x2 - x1);
+    let dy = Math.abs(y2 - y1);
+    let sx = (x1 < x2) ? 1 : -1;
+    let sy = (y1 < y2) ? 1 : -1;
+    let err = dx - dy;
+
+    ctx.fillStyle = color;
+
+    while (true) {
+        // Dibujamos un "punto" (un pixel de 1x1)
+        ctx.fillRect(x1, y1, 1, 1); 
+
+        if (x1 === x2 && y1 === y2) break;
+        
+        let e2 = 2 * err;
+        if (e2 > -dy) {
+            err -= dy;
+            x1 += sx;
+        }
+        if (e2 < dx) {
+            err += dx;
+            y1 += sy;
+        }
+    }
 }
 
 function dibujarViewport() {
@@ -123,4 +149,4 @@ document.getElementById('btnActualizar').onclick = () => {
     renderizar();
 };
 
-renderizar()
+renderizar();
