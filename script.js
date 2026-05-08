@@ -92,3 +92,17 @@ function dibujarViewport() {
     trazarLinea(xmax, ymin, xmax, ymax, 'blue', 2); 
 } 
 
+function renderizar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dibujarViewport();
+
+    const l = casos[indice];
+    trazarLinea(l.x1, l.y1, l.x2, l.y2, '#e0e0e0', 1);
+
+    const lineaRecortada = procesarRecorte(l.x1, l.y1, l.x2, l.y2, xmin, ymin, xmax, ymax);
+
+    if (lineaRecortada) {
+        trazarLinea(lineaRecortada.x1, lineaRecortada.y1, lineaRecortada.x2, lineaRecortada.y2, 'red', 2);
+    }
+}
+
