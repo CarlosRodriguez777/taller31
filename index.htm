@@ -1,1 +1,39 @@
-1
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Taller 3.1</title>
+    <style>
+        body { font-family: sans-serif; display: flex; gap: 20px; padding: 20px; }
+        canvas { border: 1px solid blue; }
+        .controles { display: flex; flex-direction: column; gap: 10px; }
+        input { width: 50px; }
+    </style>
+</head>
+<body>
+
+    <div>
+        <canvas id="canvas" width="400" height="400"></canvas>
+        <div style="text-align: center; margin-top: 10px;">
+            <button id="btnPrimero">|&lt;</button>
+            <button id="btnAnterior">&lt;</button>
+            <button id="btnSiguiente">&gt;</button>
+            <button id="btnUltimo">&gt;|</button>
+        </div>
+    </div>
+
+    <div class="controles">
+        <strong>Ventana de Recorte</strong>
+        <div>x1 <input type="number" id="xmin" value="50"> y1 <input type="number" id="ymin" value="50"></div>
+        <div>x2 <input type="number" id="xmax" value="350"> y2 <input type="number" id="ymax" value="350"></div>
+        <button id="btnActualizar">Actualizar</button>
+
+        <div id="info" style="margin-top: 20px; font-size: 13px;">
+            <strong>Línea original:</strong> <span id="txtOrg">-</span><br>
+            <strong>Línea recortada:</strong> <span id="txtRec">-</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
