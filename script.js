@@ -106,3 +106,21 @@ function renderizar() {
     }
 }
 
+document.getElementById('btnAnterior').onclick = () => {
+    if (indice > 0) {
+        indice--;
+        renderizar();
+    }
+};
+
+document.getElementById('btnSiguiente').onclick = () => {
+    if (indice < casos.length - 1) {
+        indice++;
+        renderizar();
+    }
+};
+document.getElementById('btnActualizar').onclick = () => {
+    renderizar();
+};
+
+renderizar()
