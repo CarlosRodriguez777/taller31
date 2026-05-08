@@ -18,3 +18,54 @@ const casos = [
 ];
 
 let indice = 0;
+
+function procesarRecorte(x1, y1, x2, y2, xmin, ymin, xmax, ymax) {
+    
+    const obtenerCodigo = (x, y) => {
+        let codigo = INSIDE;
+        if (x < xmin) codigo |= LEFT;    
+        else if (x > xmax) codigo |= RIGHT; 
+        if (y < ymin) codigo |= BOTTOM;  
+        else if (y > ymax) codigo |= TOP;    
+        return codigo;
+    };
+
+    let cod1 = obtenerCodigo(x1, y1);
+    let cod2 = obtenerCodigo(x2, y2);
+
+    while (true) {
+        if ((cod1 === 0) && (cod2 === 0)) {
+            return { x1, y1, x2, y2 };
+        } 
+        else if ((cod1 & cod2) !== 0) {
+            return null;
+        } 
+        
+        else {
+            let x, y;
+            let codFuera = cod1 !== 0 ? cod1 : cod2;
+
+            if (codFuera & TOP) {
+                x = x1 + (x2 - x1) * (ymax - y1) / (y2 - y1);
+                y = ymax;
+            } else if (codFuera & BOTTOM) {
+                x = x1 + (x2 - x1) * (ymin - y1) / (y2 - y1);
+                y = ymin;
+            } else if (codFuera & RIGHT) {
+                y = y1 + (y2 - y1) * (xmax - x1) / (x2 - x1);
+                x = xmax;
+            } else if (codFuera & LEFT) {
+                y = y1 + (y2 - y1) * (xmin - x1) / (x2 - x1);
+                x = xmin;
+            }
+
+            if (codFuera === cod1) {
+                x1 = x; y1 = y;
+                cod1 = obtenerCodigo(x1, y1);
+            } else {
+                x2 = x; y2 = y;
+                cod2 = obtenerCodigo(x2, y2);
+            }
+        }
+    }
+}
