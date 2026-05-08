@@ -79,3 +79,16 @@ function trazarLinea(x1, y1, x2, y2, color, grosor = 1) {
     ctx.stroke();
     ctx.closePath();
 }
+
+function dibujarViewport() {
+    xmin = parseFloat(document.getElementById('xmin').value);
+    ymin = parseFloat(document.getElementById('ymin').value);
+    xmax = parseFloat(document.getElementById('xmax').value);
+    ymax = parseFloat(document.getElementById('ymax').value);
+
+    trazarLinea(xmin, ymin, xmax, ymin, 'blue', 2); 
+    trazarLinea(xmin, ymax, xmax, ymax, 'blue', 2); 
+    trazarLinea(xmin, ymin, xmin, ymax, 'blue', 2); 
+    trazarLinea(xmax, ymin, xmax, ymax, 'blue', 2); 
+} 
+
