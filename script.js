@@ -121,32 +121,24 @@ function dibujarViewport() {
 function renderizar() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     dibujarViewport();
-
     const l = casos[indice];
-    trazarLinea(l.x1, l.y1, l.x2, l.y2, '#e0e0e0', 1);
+    trazarLinea(l.x1, l.y1, l.x2, l.y2, '#e0e0e0');
+    const lr = procesarRecorte(l.x1, l.y1, l.x2, l.y2, xmin, ymin, xmax, ymax);
+    if (lr) trazarLinea(lr.x1, lr.y1, lr.x2, lr.y2, 'red');
 
-    const lineaRecortada = procesarRecorte(l.x1, l.y1, l.x2, l.y2, xmin, ymin, xmax, ymax);
-
-    if (lineaRecortada) {
-        trazarLinea(lineaRecortada.x1, lineaRecortada.y1, lineaRecortada.x2, lineaRecortada.y2, 'red', 2);
-    }
+    // Actualizar UI
+    document.getElementById('txtOrg').innerText = `p1: (${l.x1}, ${l.y1}) p2: (${l.x2}, ${l.y2})`;
+    document.getElementById('txtRec').innerText = lr ? 
+        `pc1: (${Math.round(lr.x1)}, ${Math.round(lr.y1)}) pc2: (${Math.round(lr.x2)}, ${Math.round(lr.y2)})` : 
+        "Línea fuera de la ventana";
 }
 
-document.getElementById('btnAnterior').onclick = () => {
-    if (indice > 0) {
-        indice--;
-        renderizar();
-    }
-};
+// 5. EVENTOS DE LOS BOTONES (Esto es lo que faltaba conectar)
+document.getElementById('btnActualizar').onclick = () => renderizar();
+document.getElementById('btnPrimero').onclick = () => { indice = 0; renderizar(); };
+document.getElementById('btnUltimo').onclick = () => { indice = casos.length - 1; renderizar(); };
+document.getElementById('btnAnterior').onclick = () => { if (indice > 0) { indice--; renderizar(); } };
+document.getElementById('btnSiguiente').onclick = () => { if (indice < casos.length - 1) { indice++; renderizar(); } };
 
-document.getElementById('btnSiguiente').onclick = () => {
-    if (indice < casos.length - 1) {
-        indice++;
-        renderizar();
-    }
-};
-document.getElementById('btnActualizar').onclick = () => {
-    renderizar();
-};
-
+// Inicio inicial
 renderizar();
